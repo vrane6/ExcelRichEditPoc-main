@@ -1,0 +1,33 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - RichEdit POC</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/vendor/devextreme/css/dx.common.css" />
+    <link rel="stylesheet" href="~/vendor/devextreme/css/dx.light.css" />
+    <link rel="stylesheet" href="~/vendor/richedit/dx.richedit.css" />
+    <script src="~/vendor/jszip/jszip.min.js"></script>
+    <script src="~/vendor/devextreme/js/dx.all.js"></script>
+    <script src="~/vendor/richedit/pdfkit.js"></script>
+    <script src="~/vendor/richedit/dx.richedit.js"></script>
+    <script src="~/js/rich-edit-clipboard.js" asp-append-version="true"></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" asp-controller="Home" asp-action="Index">
+            <span class="brand-mark" aria-hidden="true">R</span>
+            <span>RichEdit <span class="brand-divider">/</span> Excel paste POC</span>
+        </a>
+        <span class="header-label">.NET 9 MVC</span>
+    </header>
+    <main role="main">
+            @RenderBody()
+    </main>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

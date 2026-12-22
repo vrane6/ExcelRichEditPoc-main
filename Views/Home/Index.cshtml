@@ -1,0 +1,102 @@
+@{
+    ViewData["Title"] = "Excel live sync demo";
+}
+
+<section class="demo-page">
+    <div class="demo-heading">
+        <div>
+            <p class="eyebrow">DEVEXPRESS RICHEDIT · ASP.NET CORE</p>
+            <h1>Excel live sync</h1>
+            <p class="heading-copy">Choose Excel ranges and insert multiple tables anywhere in the document.</p>
+        </div>
+        <div class="demo-statuses">
+            <span class="status-badge"><span class="status-indicator"></span><span id="excelSyncStatus" aria-live="polite">Connecting to Book1.xlsx…</span></span>
+            <span class="status-badge"><span class="status-indicator"></span><span id="pasteStatusText" aria-live="polite">Ready to paste</span></span>
+        </div>
+    </div>
+
+    <div class="paste-guide" role="note">
+        <div class="guide-icon" aria-hidden="true">↳</div>
+        <div>
+            <strong>Add a table from Book1.xlsx</strong>
+            <p>Choose a worksheet, click a cell and start typing (or double-click it) to edit directly in the grid. Changes save automatically after a short pause; press <strong>Enter</strong> to save immediately or <strong>Esc</strong> to cancel. Select a range to change its fill and font colors. Formulas remain read-only.</p>
+            <p class="guide-detail">Each saved edit updates Book1.xlsx and refreshes linked RichEdit tables. Changes saved in Excel are also detected; text between linked tables stays in the document.</p>
+        </div>
+    </div>
+
+    <div class="table-insert-card">
+        <div class="table-insert-toolbar">
+            <label for="excelSheetSelect">Workbook sheet</label>
+            <select id="excelSheetSelect" disabled>
+                <option>Loading worksheets…</option>
+            </select>
+            <span class="range-label">Selected range</span>
+            <input id="excelRangeInput" type="text" value="" autocomplete="off" aria-label="Selected cell range" />
+            <button id="insertExcelTableButton" type="button" disabled>Insert selection at cursor</button>
+            <span id="excelTableStatus" class="table-insert-status" aria-live="polite">Loading workbook…</span>
+        </div>
+        <div id="workbookPreview" class="workbook-preview" aria-label="Excel workbook preview">
+            <p class="preview-placeholder">Loading workbook preview…</p>
+        </div>
+        <div class="workbook-edit-toolbar">
+            <span id="workbookEditSelection" class="workbook-edit-selection" aria-live="polite">Select one cell to edit its value, or a range to format.</span>
+            <label for="workbookCellValue">Cell value</label>
+            <input id="workbookCellValue" type="text" autocomplete="off" disabled />
+            <button id="saveWorkbookCellButton" type="button" disabled>Save value</button>
+            <label for="workbookFillColor">Fill</label>
+            <input id="workbookFillColor" type="color" value="#ffffff" aria-label="Cell fill color" disabled />
+            <label for="workbookFontColor">Font color</label>
+            <input id="workbookFontColor" type="color" value="#202a36" aria-label="Cell font color" disabled />
+            <button id="saveWorkbookFormattingButton" type="button" disabled>Apply colors</button>
+            <span id="workbookEditStatus" class="workbook-edit-status" aria-live="polite"></span>
+        </div>
+    </div>
+
+    <div class="editor-layout">
+        <div class="navigation-pane" aria-label="Navigation Pane">
+            <div class="nav-pane-header">
+                <h3>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
+                    Navigation
+                </h3>
+                <div class="nav-pane-tabs">
+                    <button type="button" class="nav-tab active" title="Headings">Headings</button>
+                    <button type="button" class="nav-tab" title="Pages">Pages</button>
+                </div>
+            </div>
+            <div class="nav-search-container">
+                <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input id="navSearchInput" type="text" placeholder="Search document" autocomplete="off" />
+            </div>
+            <ul id="navigationTree" class="navigation-tree">
+                <li><span style="color: #94a3b8; font-size: 12px; padding: 6px 10px; display: block;">Searching document structure...</span></li>
+            </ul>
+        </div>
+
+        <div class="editor-card">
+            <div class="editor-heading">
+                <div>
+                    <span class="document-dot"></span>
+                    <strong>Book1.xlsx</strong>
+                </div>
+                <span class="editor-hint">Workbook tables and saved formula results</span>
+            </div>
+            <div class="editor-surface">
+                @(Html.DevExpress().RichEdit("richEdit")
+                    .Width("100%")
+                    .Height(680)
+                    .Ribbon(ribbon => {
+                        ribbon.Visible(true);
+                    })
+                )
+            </div>
+        </div>
+    </div>
+
+    <p class="disclaimer">Formula cells use their last saved results and are read-only in the page editor. Excel-only features such as conditional formatting are not reproduced in RichEdit.</p>
+</section>
+
+@section Scripts {
+    <form id="workbookAntiForgeryForm" hidden>@Html.AntiForgeryToken()</form>
+    <script src="~/js/excel-sync.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,10 @@
+{
+  "name": "excel-richedit-poc",
+  "private": true,
+  "description": "Client assets for the DevExpress ASP.NET Core RichEdit POC",
+  "dependencies": {
+    "devexpress-richedit": "25.2.11",
+    "devextreme": "25.2.11",
+    "devextreme-dist": "25.2.11"
+  }
+}
